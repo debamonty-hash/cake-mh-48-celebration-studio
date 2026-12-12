@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All editable shop content (shop details, cakes, prices, custom cake types, reviews) lives in `src/data/shop.ts`; sections render from it. Why: the owner must be able to change names and prices in one place.
+- Every WhatsApp link is built with the helpers in `src/lib/whatsapp.ts` (number and message templates live there); never hand-write a `wa.me` URL in a component. Why: one number, and each order message must match the displayed name and price.
+- Order buttons are real `<a target="_blank">` links rendered with `WhatsAppButton`, not click handlers. Why: they must work without scripts on phone and desktop.
+- Section motion is CSS-only (`reveal`, `tilt-card`, `float-*` utilities in `src/styles.css`) and gated on `prefers-reduced-motion`. Why: fast loading, no hydration issues.
